@@ -1,5 +1,4 @@
-"""Data models for the apartment management system.
-"""
+"""Data models for the apartment management system."""
 
 import json
 
@@ -7,8 +6,7 @@ from pydantic import BaseModel
 
 
 class Parameters(BaseModel):
-    """Configuration parameters for the apartment management system.
-    """
+    """Configuration parameters for the apartment management system."""
 
     apartments_json_path: str = "data/apartments.json"
     tenants_json_path: str = "data/tenants.json"
@@ -22,16 +20,14 @@ class Parameters(BaseModel):
 
 
 class Room(BaseModel):
-    """A room model in the apartment.
-    """
+    """A room model in the apartment."""
 
     name: str
     area_m2: float
 
 
 class Apartment(BaseModel):
-    """An apartment model containing details about the apartment and its rooms.
-    """
+    """An apartment model containing details about the apartment and its rooms."""
 
     key: str
     name: str
@@ -50,8 +46,7 @@ class Apartment(BaseModel):
 
 
 class Tenant(BaseModel):
-    """A tenant model in the apartment management system.
-    """
+    """A tenant model in the apartment management system."""
 
     name: str
     apartment: str
@@ -72,8 +67,7 @@ class Tenant(BaseModel):
 
 
 class TenantBlacklistEntry(BaseModel):
-    """A blacklist entry for a tenant in the apartment management system.
-    """
+    """A blacklist entry for a tenant in the apartment management system."""
 
     tenant: str
     reason: str
@@ -89,8 +83,7 @@ class TenantBlacklistEntry(BaseModel):
 
 
 class Transfer(BaseModel):
-    """A transfer model representing a financial transaction in the apartment management system.
-    """
+    """A transfer model representing a financial transaction in the apartment management system."""
 
     amount_pln: float
     date: str
@@ -110,8 +103,7 @@ class Transfer(BaseModel):
 
 
 class Bill(BaseModel):
-    """A bill model representing a financial obligation in the apartment management system.
-    """
+    """A bill model representing a financial obligation in the apartment management system."""
 
     amount_pln: float
     date_due: str
@@ -159,8 +151,7 @@ class TenantSettlement(BaseModel):
 
 
 class ApartmentEvent(BaseModel):
-    """An apartment event model representing an event or issue related to an apartment.
-    """
+    """An apartment event model representing an event or issue related to an apartment."""
 
     date: str
     apartment: str

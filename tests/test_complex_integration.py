@@ -4,7 +4,7 @@ from src.manager import Manager
 from src.models import ApartmentSettlement, Bill, Parameters, TenantSettlement
 
 
-def test_apartment_costs():
+def test_apartment_costs() -> None:
     manager = Manager(Parameters())
     costs = manager.get_apartment_costs("apartment-1", 2024, 1)
     assert costs is None
@@ -20,34 +20,40 @@ def test_apartment_costs():
         manager.get_apartment_costs("apart-polanka", 2024, 0)
 
 
-def test_apartment_costs_with_optional_parameters():
+def test_apartment_costs_with_optional_parameters() -> None:
     manager = Manager(Parameters())
-    manager.bills.append(Bill(
-        apartment="apart-polanka",
-        date_due="2025-03-15",
-        settlement_year=2025,
-        settlement_month=2,
-        amount_pln=1250.0,
-        type="rent",
-    ))
+    manager.bills.append(
+        Bill(
+            apartment="apart-polanka",
+            date_due="2025-03-15",
+            settlement_year=2025,
+            settlement_month=2,
+            amount_pln=1250.0,
+            type="rent",
+        ),
+    )
 
-    manager.bills.append(Bill(
-        apartment="apart-polanka",
-        date_due="2024-03-15",
-        settlement_year=2024,
-        settlement_month=2,
-        amount_pln=1150.0,
-        type="rent",
-    ))
+    manager.bills.append(
+        Bill(
+            apartment="apart-polanka",
+            date_due="2024-03-15",
+            settlement_year=2024,
+            settlement_month=2,
+            amount_pln=1150.0,
+            type="rent",
+        ),
+    )
 
-    manager.bills.append(Bill(
-        apartment="apart-polanka",
-        date_due="2024-02-02",
-        settlement_year=2024,
-        settlement_month=1,
-        amount_pln=222.0,
-        type="electricity",
-    ))
+    manager.bills.append(
+        Bill(
+            apartment="apart-polanka",
+            date_due="2024-02-02",
+            settlement_year=2024,
+            settlement_month=1,
+            amount_pln=222.0,
+            type="electricity",
+        ),
+    )
 
     costs = manager.get_apartment_costs("apartment-1", 2024, 1)
     assert costs is None
@@ -68,7 +74,7 @@ def test_apartment_costs_with_optional_parameters():
     assert costs == 3632.0
 
 
-def test_settlement_creation():
+def test_settlement_creation() -> None:
     manager = Manager(Parameters())
 
     apartment_settlement = manager.get_settlement("apart-polanka", 2025, 1)
@@ -87,7 +93,8 @@ def test_settlement_creation():
     assert apartment_settlement.year == 2024
     assert apartment_settlement.total_due_pln == 0.0
 
-def test_tenants_settlements_creation():
+
+def test_tenants_settlements_creation() -> None:
     manager = Manager(Parameters())
 
     apartment_settlement = manager.get_settlement("apart-polanka", 2025, 1)

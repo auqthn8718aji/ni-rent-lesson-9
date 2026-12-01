@@ -4,7 +4,7 @@ from pydantic import ValidationError
 from src.models import Apartment, Tenant
 
 
-def test_apartment_fields():
+def test_apartment_fields() -> None:
     data = Apartment(
         key="apart-test",
         name="Test Apartment",
@@ -22,7 +22,7 @@ def test_apartment_fields():
     assert len(data.rooms) == 2
 
 
-def test_apartment_from_dict():
+def test_apartment_from_dict() -> None:
     data = {
         "key": "apart-test",
         "name": "Test Apartment",
@@ -42,9 +42,9 @@ def test_apartment_from_dict():
 
     data["area_m2"] = "25m2" # Invalid field
     with pytest.raises(ValidationError):
-        wrong_apartment = Apartment(**data)
+        Apartment(**data)
 
-def test_tenant_fields():
+def test_tenant_fields() -> None:
     tenant = Tenant(
         name="Test Tenant",
         apartment="apart-test",
@@ -65,7 +65,7 @@ def test_tenant_fields():
     assert tenant.date_agreement_from == "2024-01-01"
     assert tenant.date_agreement_to == "2024-12-31"
 
-def test_tenant_from_dict():
+def test_tenant_from_dict() -> None:
     data = {
         "name": "Test Testowy",
         "apartment": "test-apart",
@@ -83,4 +83,4 @@ def test_tenant_from_dict():
 
     with pytest.raises(ValidationError):
         data["rent_pln"] = "1500PLN" # Invalid field
-        wrong_tenant = Tenant(**data)
+        Tenant(**data)
